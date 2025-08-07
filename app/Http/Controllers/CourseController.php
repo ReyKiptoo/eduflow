@@ -7,20 +7,22 @@ use App\Models\Course;
 use App\Models\User;
 
 class CourseController extends Controller
-{
-    /**
+{ /**
      * Display all published courses with instructor relationships
      */
     public function index()
     {
-        // Load courses with their instructor relationship (prevents N+1 queries)
+        echo "<!-- Using eager loading to prevent N+1 queries -->\n";
+        
+        // GOOD: This prevents N+1 query problem
         $courses = Course::with('instructor')
                         ->where('is_published', true)
                         ->get();
         
+        echo "<!-- All data loaded with just 2 queries! -->\n";
+        
         return view('courses', ['courses' => $courses]);
     }
-    
     /**
      * Show the form for creating a new course
      */
